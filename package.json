@@ -1,0 +1,55 @@
+{
+  "name": "ack-verify",
+  "version": "0.1.0",
+  "description": "Reference verifier for ACK-ID core and ACK-Pay core (agentcommercekit v2 draft RFCs): signed agent requests, owner grants, replay protection, test vectors",
+  "type": "module",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "demo": "tsx demo/run-demo.ts",
+    "vectors": "tsx scripts/generate-vectors.ts"
+  },
+  "dependencies": {
+    "jose": "^6.3.1",
+    "structured-headers": "^2.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7",
+    "hono": "^4.13.27"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./hono": {
+      "types": "./dist/hono.d.ts",
+      "import": "./dist/hono.js"
+    }
+  },
+  "files": [
+    "dist",
+    "vectors",
+    "README.md",
+    "SPEC_FEEDBACK.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "hono": "^4"
+  },
+  "peerDependenciesMeta": {
+    "hono": {
+      "optional": true
+    }
+  }
+}
